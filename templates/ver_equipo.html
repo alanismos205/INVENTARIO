@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Información del equipo</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:40px;
+}
+
+.caja{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#333;
+}
+
+button{
+padding:6px 12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-left:5px;
+}
+
+.vista{
+background:#17a2b8;
+color:white;
+}
+
+.descargar{
+background:#28a745;
+color:white;
+}
+
+.eliminar{
+background:#dc3545;
+color:white;
+}
+
+button:hover{
+opacity:0.85;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="caja">
+
+<h2>Información del equipo</h2>
+
+<p><b>Nombre:</b> {{ equipo.nombre }}</p>
+<p><b>Modelo:</b> {{ equipo.modelo }}</p>
+<p><b>Marca:</b> {{ equipo.marca }}</p>
+<p><b>Serie:</b> {{ equipo.serie }}</p>
+<p><b>Número activo:</b> {{ equipo.activo }}</p>
+<p><b>Centro:</b> {{ equipo.centro }}</p>
+<p><b>Ubicación:</b> {{ equipo.ubicacion }}</p>
+
+<hr>
+
+<h3>Archivos del equipo</h3>
+
+{% if equipo.archivos %}
+
+<ul>
+
+{% for archivo in equipo.archivos %}
+
+<li>
+
+{{ archivo }}
+
+<a href="/vista_previa/{{ archivo }}">
+<button class="vista">Vista previa</button>
+</a>
+
+<a href="/descargar/{{ archivo }}">
+<button class="descargar">Descargar</button>
+</a>
+
+<a href="/eliminar_archivo/{{ equipo.id }}/{{ archivo }}"
+onclick="return confirmarEliminar()">
+<button class="eliminar">Eliminar</button>
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No hay archivos cargados.</p>
+
+{% endif %}
+
+<hr>
+
+<h3>Subir archivo</h3>
+
+<form action="/subir_archivo/{{ equipo.id }}" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="archivo" required>
+
+<button type="submit">Subir archivo</button>
+
+</form>
+
+<br>
+
+<a href="/inventario">⬅ Volver al inventario</a>
+
+</div>
+
+
+<script>
+
+function confirmarEliminar(){
+return confirm("¿Estás seguro de eliminar este archivo?");
+}
+
+</script>
+
+</body>
+</html>

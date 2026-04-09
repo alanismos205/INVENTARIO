@@ -1,0 +1,22 @@
+{
+    "usuarios": [
+        {
+            "nombre": "Alanis Daniela Mosquera Franco",
+            "correo": "alanis.mosquera@unisimon.edu.co",
+            "contrase\u00f1a": "123456789",
+            "rol": "admin"
+        },
+        {
+            "nombre": "Alanis Daniela Mosquera Franco",
+            "correo": "alanis.mosquera@unisimon.edu.co",
+            "contrase\u00f1a": "123456789",
+            "rol": "usuario"
+        },
+        {
+            "nombre": "Roberto Romero",
+            "correo": "roberto.romero@unisimon.edu.co",
+            "contrase\u00f1a": "123456789",
+            "rol": "usuario"
+        }
+    ]
+}

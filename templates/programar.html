@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Programar mantenimiento</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:40px;
+}
+
+select,button{
+padding:8px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Programar mantenimiento</h2>
+
+<p><b>Equipo:</b> {{ equipo.nombre }}</p>
+<p><b>Modelo:</b> {{ equipo.modelo }}</p>
+
+<form method="POST">
+
+<label>Mes</label><br>
+
+<select name="mes">
+
+<option>Enero</option>
+<option>Febrero</option>
+<option>Marzo</option>
+<option>Abril</option>
+<option>Mayo</option>
+<option>Junio</option>
+<option>Julio</option>
+<option>Agosto</option>
+<option>Septiembre</option>
+<option>Octubre</option>
+<option>Noviembre</option>
+<option>Diciembre</option>
+
+</select>
+
+<br><br>
+
+<label>Semana</label><br>
+
+<select name="semana">
+
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>

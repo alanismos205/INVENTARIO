@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cronograma de Mantenimiento</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:40px;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:6px;
+text-align:center;
+}
+
+th{
+background:#007BFF;
+color:white;
+}
+
+input{
+width:40px;
+text-align:center;
+border:none;
+}
+
+.frecuencia{
+width:80px;
+}
+
+.rojo{
+background:#ff4d4d;
+color:white;
+}
+
+.amarillo{
+background:#ffc107;
+}
+
+.verde{
+background:#28a745;
+color:white;
+}
+
+button{
+padding:6px 10px;
+margin:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Cronograma de mantenimiento</h2>
+
+<a href="/agregar_cronograma">
+<button>Agregar equipo</button>
+</a>
+
+<table>
+
+<tr>
+<th rowspan="2">Área</th>
+<th rowspan="2">Equipo</th>
+<th rowspan="2">Marca</th>
+<th rowspan="2">Serie</th>
+<th rowspan="2">Frecuencia</th>
+
+<th colspan="4">Enero</th>
+<th colspan="4">Febrero</th>
+<th colspan="4">Marzo</th>
+
+<th rowspan="2">Eliminar</th>
+</tr>
+
+<tr>
+
+{% for i in range(3) %}
+<th>S1</th>
+<th>S2</th>
+<th>S3</th>
+<th>S4</th>
+{% endfor %}
+
+</tr>
+
+
+{% for equipo in cronograma %}
+<tr>
+
+<td>{{equipo.area}}</td>
+<td>{{equipo.equipo}}</td>
+<td>{{equipo.marca}}</td>
+<td>{{equipo.serie}}</td>
+
+<td>
+<input class="frecuencia" value="{{equipo.frecuencia}}">
+</td>
+
+
+{% for mes in ["enero","febrero","marzo"] %}
+{% for i in range(4) %}
+
+<td>
+
+<input 
+value="{{equipo[mes][i]}}" 
+onkeyup="colorear(this)">
+
+</td>
+
+{% endfor %}
+{% endfor %}
+
+<td>
+<a href="/eliminar_cronograma/{{loop.index0}}">
+<button>Eliminar</button>
+</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<script>
+
+function colorear(celda){
+
+celda.classList.remove("rojo","amarillo","verde")
+
+if(celda.value == "1"){
+celda.classList.add("rojo")
+}
+
+if(celda.value == "2"){
+celda.classList.add("amarillo")
+}
+
+if(celda.value == "3"){
+celda.classList.add("verde")
+}
+
+}
+
+</script>
+
+</body>
+</html>

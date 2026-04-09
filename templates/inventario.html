@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Inventario de equipos</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:40px;
+}
+
+h2{
+color:#333;
+}
+
+.caja{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+margin-bottom:25px;
+}
+
+input{
+padding:8px;
+border:1px solid #ccc;
+border-radius:5px;
+margin:5px;
+}
+
+button{
+padding:8px 15px;
+border:none;
+border-radius:5px;
+background:#007BFF;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+th{
+background:#007BFF;
+color:white;
+padding:12px;
+}
+
+td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f2f2f2;
+}
+
+.boton{
+padding:6px 12px;
+border-radius:5px;
+text-decoration:none;
+color:white;
+font-size:14px;
+}
+
+.ver{
+background:#28a745;
+}
+
+.editar{
+background:#ffc107;
+color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>📦 Inventario de Equipos - CICV</h2>
+
+
+<div class="caja">
+
+<h3>Filtros</h3>
+
+<form method="GET">
+
+<input name="nombre" placeholder="Nombre">
+<input name="modelo" placeholder="Modelo">
+<input name="marca" placeholder="Marca">
+<input name="serie" placeholder="Serie">
+<input name="activo" placeholder="Activo">
+<input name="centro" placeholder="Centro">
+<input name="ubicacion" placeholder="Ubicación">
+
+<button type="submit">Filtrar</button>
+
+</form>
+
+</div>
+
+
+<div class="caja">
+
+<h3>Registrar equipo</h3>
+
+<form action="/registrar_equipo" method="POST">
+
+<input name="nombre" placeholder="Nombre" required>
+<input name="modelo" placeholder="Modelo" required>
+<input name="marca" placeholder="Marca" required>
+<input name="serie" placeholder="Serie" required>
+<input name="activo" placeholder="Numero activo" required>
+<input name="centro" placeholder="Centro" required>
+<input name="ubicacion" placeholder="Ubicación" required>
+
+<button type="submit">Registrar</button>
+
+</form>
+
+</div>
+
+
+<table>
+
+<tr>
+<th>Nombre</th>
+<th>Modelo</th>
+<th>Marca</th>
+<th>Serie</th>
+<th>Activo</th>
+<th>Centro</th>
+<th>Ubicación</th>
+<th>Funciones</th>
+</tr>
+
+{% for equipo in equipos %}
+
+<tr>
+
+<td>{{equipo.nombre}}</td>
+<td>{{equipo.modelo}}</td>
+<td>{{equipo.marca}}</td>
+<td>{{equipo.serie}}</td>
+<td>{{equipo.activo}}</td>
+<td>{{equipo.centro}}</td>
+<td>{{equipo.ubicacion}}</td>
+
+<td>
+
+<a href="/ver_equipo/{{equipo.id}}" class="boton ver">
+Ver
+</a>
+
+<a href="/editar_equipo/{{equipo.id}}" class="boton editar">
+Editar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Vista previa</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin:40px;
+}
+
+iframe{
+width:90%;
+height:600px;
+border:1px solid #ccc;
+}
+
+img{
+max-width:90%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Vista previa del archivo</h2>
+
+{% if extension in ["png","jpg","jpeg","gif"] %}
+
+<img src="/archivo/{{ archivo }}">
+
+{% elif extension == "pdf" %}
+
+<iframe src="/archivo/{{ archivo }}"></iframe>
+
+{% else %}
+
+<p>No se puede mostrar vista previa para este tipo de archivo.</p>
+
+<a href="/descargar/{{ archivo }}">
+<button>Descargar archivo</button>
+</a>
+
+{% endif %}
+
+<br><br>
+
+<a href="javascript:history.back()">⬅ Volver</a>
+
+</body>
+</html>
